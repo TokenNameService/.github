@@ -1,5 +1,12 @@
 # TNS: Token Naming Service
 
+> [!WARNING]
+> **Deprecated: TNS has been shut down.** These repos are no longer maintained, and the on-chain symbol accounts were closed on 2026-09-25. Nothing below describes a live service.
+>
+> We still believe token verification on Solana should be on-chain and decentralized, but it can't work without adoption from the major DEXs, aggregators, and launchpads, and we weren't able to get their buy-in. Registrations didn't cover our running costs, so we stopped.
+>
+> **Refunds:** the refund window for registered symbols ran through **October 1, 2026**. The full notice and the on-chain refund cross-check are in the [`tns-contract` README](https://github.com/TokenNameService/tns-contract#readme).
+
 ## The Problem
 
 Solana has shown that the dream of low-latency, low-cost infrastructure comes with a tradeoff: when token creation is inexpensive and symbols are unrestricted, duplicate identifiers proliferate. Thousands of tokens can share the same symbol. Search "BONK" on any Solana DEX and you'll find hundreds of results. Which one is authentic? Users are harmed daily by fraudulent tokens bearing identical symbols.
