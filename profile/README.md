@@ -1,11 +1,68 @@
 # TNS: Token Naming Service
 
 > [!WARNING]
-> **Deprecated: TNS has been shut down.** These repos are no longer maintained, and the on-chain symbol accounts were closed on 2026-09-25. Nothing below describes a live service.
->
-> We still believe token verification on Solana should be on-chain and decentralized, but it can't work without adoption from the major DEXs, aggregators, and launchpads, and we weren't able to get their buy-in. Registrations didn't cover our running costs, so we stopped.
->
-> **Refunds:** the refund window for registered symbols ran through **October 1, 2026**. The full notice and the on-chain refund cross-check are in the [`tns-contract` README](https://github.com/TokenNameService/tns-contract#readme).
+> **TNS has been shut down.** These repos are no longer maintained, and the on-chain symbol accounts were closed on 2026-09-25. The write-up below explains why. Everything after it is the original pitch, kept for the record, and does not describe a live service.
+
+## Why we shut down, and what we learned
+
+We shut down the Token Name Service in September 2026. Thank you to everyone who registered, gave feedback, or cheered us on.
+
+We're writing down what we learned so that anyone who looks at this problem next can start further along than we did.
+
+### 1. A shared verification layer needs the platforms, and they have little reason to adopt one
+
+We still believe token verification on Solana should be on-chain and decentralized. But a registry only protects a trader if the place where they trade actually checks it, so it can't work without adoption from the major DEXs, aggregators, and launchpads.
+
+We spoke with several of them, including Jupiter and members of the Solana ecosystem, and weren't able to get buy-in. That's understandable. Today, verification is a competitive advantage for the platforms that control it, and a neutral shared layer asks them to give that up.
+
+If you're building in this space, treat a commitment from at least one major aggregator or launchpad as the first milestone, ahead of the contract.
+
+### 2. "One symbol, one security" is not how stock tickers work
+
+We modeled TNS on DNS, one symbol per token, and assumed stock tickers work the same way. The pitch further down this page still says so. It's wrong.
+
+A ticker is only unique inside one exchange. Apple is a good example:
+
+| Market | Symbol |
+|---|---|
+| Nasdaq (primary listing) | `AAPL` |
+| Frankfurt / Xetra | `APC` |
+| Brazil (B3, depositary receipt) | `AAPL34` |
+| London Stock Exchange | `0R2V` |
+| Thailand (depositary receipts from different brokers) | `AAPL01`, `AAPL03`, `AAPL19`, `AAPL80` |
+| Argentina (BYMA, CEDEARs) | `AAPL`, `AAPLD` |
+
+The identifier that is unique everywhere is the ISIN (`US0378331005` for Apple). The ticker is a display label scoped to a venue.
+
+On Solana, the mint address already plays the role of the ISIN. We were trying to add uniqueness to the one part of the system that traditional markets never made unique.
+
+### 3. Forcing symbol uniqueness creates as many problems as it solves
+
+- **Legitimate projects share symbols.** Two real projects both use the SNS symbol. A registry has to pick one, and at that point it is making the same kind of judgement call it was meant to remove.
+- **Collisions are everywhere.** When we compared 11,859 verified Solana tokens against 85,274 stock and ETF tickers, 2,150 symbols collided, including `AAPL`, `AMZN`, `CAT`, `DIS`, and `V`. Merging the existing verified token lists produced another 1,288 collisions between crypto tokens.
+- **Every collision needs a rule.** We resolved ours by market data, by source priority, and by hand. Each of those is somebody's opinion, written into what was supposed to be a neutral registry.
+
+The data and the reasoning are in the contract repo: [`SYMBOL_COLLISION_RFC.md`](https://github.com/TokenNameService/tns-contract/blob/main/docs/SYMBOL_COLLISION_RFC.md) and [`COLLISION_DECISIONS.md`](https://github.com/TokenNameService/tns-contract/blob/main/docs/COLLISION_DECISIONS.md).
+
+### 4. The economics didn't work
+
+Registration fees were our only revenue, and they didn't come close to covering the cost of running the protocol and the services around it. So we chose to stop and put our energy into something that can have more impact.
+
+### What we'd do differently
+
+Treat the mint address as the identifier and the symbol as a label. The useful question is "who issued this mint?", and that can be answered without anyone owning a symbol.
+
+### Refunds
+
+Anyone who registered a symbol could claim a full refund, paid to the wallet that registered it, by sending the Solscan link to their registration transaction to [@tnsprotocol](https://x.com/tnsprotocol) by October 1, 2026. The on-chain refund cross-check is in the [`tns-contract` README](https://github.com/TokenNameService/tns-contract#readme).
+
+Thanks for coming along for the ride.
+
+— TNS
+
+---
+
+# Original pitch (historical)
 
 ## The Problem
 
